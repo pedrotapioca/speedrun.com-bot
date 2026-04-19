@@ -1,0 +1,15 @@
+{
+  "name": "bot-speedrun-src",
+  "version": "1.0.0",
+  "description": "Bot para consultar speedrun.com",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.11.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
