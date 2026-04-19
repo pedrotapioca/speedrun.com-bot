@@ -1,3 +1,9 @@
+const http = require('http');
+http.createServer((req, res) => {
+  res.write('Bot Online!');
+  res.end();
+}).listen(8080);
+
 const { Client, GatewayIntentBits } = require('discord.js');
 
 // Configuração do Bot
