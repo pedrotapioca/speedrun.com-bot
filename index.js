@@ -1,12 +1,13 @@
 const http = require('http');
+const { Client, GatewayIntentBits } = require('discord.js');
+
+// 1. Servidor Web para o Render não desligar o bot
 http.createServer((req, res) => {
   res.write('Bot Online!');
   res.end();
 }).listen(8080);
 
-const { Client, GatewayIntentBits } = require('discord.js');
-
-// Configuração do Bot
+// 2. Configuração das Intenções (Intents)
 const client = new Client({ 
     intents: [
         GatewayIntentBits.Guilds, 
@@ -15,23 +16,19 @@ const client = new Client({
     ] 
 });
 
-// COLE SEU TOKEN ABAIXO ENTRE AS ASPAS
-const TOKEN = '0ca7f27f07b60ef6a19aa61dc5d1ec67c9948c2e797fcd77523210008b229757'; 
-
+// 3. Evento: Quando o bot liga
 client.on('ready', () => {
-    console.log(`Bot logado como ${client.user.tag}!`);
+    console.log(`✅ Sucesso! Bot logado como ${client.user.tag}`);
 });
 
+// 4. Evento: Lógica do Comando !jogo
 client.on('messageCreate', async (message) => {
-    // Ignora mensagens do próprio bot
     if (message.author.bot) return;
 
-    // Comando !jogo [nome]
     if (message.content.startsWith('!jogo ')) {
         const nomeJogo = message.content.split('!jogo ')[1];
         
         try {
-            // Consulta a API do Speedrun.com
             const url = `https://www.speedrun.com/api/v1/games?name=${encodeURIComponent(nomeJogo)}`;
             const resposta = await fetch(url);
             const dados = await resposta.json();
@@ -46,10 +43,12 @@ client.on('messageCreate', async (message) => {
                 message.reply('❌ Não achei esse jogo no Speedrun.com.');
             }
         } catch (erro) {
-            console.error(erro);
+            console.error('Erro na API:', erro);
             message.reply('⚠️ Ocorreu um erro ao pesquisar o jogo.');
         }
     }
 });
 
+// 5. Login (Use a variável de ambiente do Render ou cole o token real aqui)
+const TOKEN = process.env.TOKEN || 'COLE_SEU_TOKEN_AQUI'; 
 client.login(TOKEN);
